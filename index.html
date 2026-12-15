@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naila Boukazia · Software Engineer & AI Enthusiast</title>
+<meta name="description" content="Portfolio of Naila Boukazia: full-stack development and machine learning projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef3fb; --line:#dbe4f0;
+  --text:#1c2a3d; --muted:#5a6b80; --accent:#3f6fd1; --accent-2:#2f9e92;
+  --head:"Sora",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:5rem 0}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:2rem}
+p{max-width:65ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(244,247,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
+.logo{font:700 1.05rem var(--head)}
+.links{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;font-size:.9rem;color:var(--muted)}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--text);border-color:var(--accent)}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+/* hero */
+#hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:center;overflow:hidden;padding:3rem 0}
+#hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(63,111,209,.22) 1px,transparent 1.5px);background-size:26px 26px;-webkit-mask-image:linear-gradient(#000 20%,transparent 95%);mask-image:linear-gradient(#000 20%,transparent 95%)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:1}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:700}
+.role{font:500 clamp(1rem,2.8vw,1.35rem) var(--mono);color:var(--accent);margin:1rem 0}
+.pitch{color:var(--muted);font-size:1.1rem;margin-bottom:2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{padding:.75rem 1.4rem;border-radius:999px;font-weight:500;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.main:hover{background:#2f5bb8;border-color:#2f5bb8}
+.in{opacity:0;transform:translateY(18px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.in:nth-child(2){animation-delay:.12s}.in:nth-child(3){animation-delay:.24s}.in:nth-child(4){animation-delay:.36s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* about */
+.about{display:grid;gap:2rem}
+.about p+p{margin-top:1rem}
+.facts{display:grid;gap:.8rem;align-content:start}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.fact b{display:block;font-family:var(--head);font-size:1rem}
+.fact span{color:var(--muted);font-size:.9rem}
+
+/* experience */
+.tl{border-left:2px solid var(--line);padding-left:1.4rem;display:grid;gap:2.2rem}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:calc(-1.4rem - 7px);top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job h3{font-size:1.15rem}
+.job .meta{color:var(--accent);font:400 .82rem var(--mono);margin:.2rem 0 .7rem}
+.job ul{padding-left:1.1rem;color:var(--muted)}
+.job li{margin-bottom:.35rem}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+.filters button{font:400 .85rem var(--mono);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--text);border-color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 32px -14px rgba(63,111,209,.35)}
+.card.hide{display:none}
+.card.show{animation:up .45s ease both}
+.card h3{font-size:1.1rem;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.tags span{font:400 .74rem var(--mono);color:var(--accent);background:rgba(63,111,209,.09);border-radius:6px;padding:.15rem .55rem}
+.lk{display:flex;gap:1rem;font-size:.9rem;font-weight:500}
+.lk a{color:var(--accent);border-bottom:1px solid transparent;transition:border-color .2s}
+.lk a:hover{border-color:var(--accent)}
+.feat{border-color:rgba(63,111,209,.45)}
+
+/* skills */
+.skills{display:grid;gap:1.1rem}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+.sk h3{font-size:1rem;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;transition:border-color .2s,color .2s}
+.chips span:hover{border-color:var(--accent);color:var(--accent)}
+
+/* contact */
+#contact{text-align:center}
+#contact p{margin:0 auto 2rem;color:var(--muted)}
+#contact h2::after{margin-inline:auto}
+#contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.vis{opacity:1;transform:none}
+
+.aurora{position:absolute;inset:0;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:44vmax;height:44vmax;background:#bcd0f7;top:-14%;left:-10%}
+.aurora i:nth-child(2){width:38vmax;height:38vmax;background:#b9e6dc;right:-12%;bottom:-18%;animation-delay:-7s}
+@keyframes drift{to{transform:translate(9vmax,6vmax) scale(1.18)}}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;transform:translateY(75%) rotate(8deg);animation:ch .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*45ms + .15s) forwards}
+@keyframes ch{to{opacity:1;transform:none}}
+h2::after{content:"";display:block;height:3px;width:0;margin-top:.7rem;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .9s .3s cubic-bezier(.2,.7,.2,1)}
+h2.vis::after{width:64px}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(63,111,209,.10),transparent 65%)}
+.card:hover::after{opacity:1}
+.card.pre{opacity:0}
+.card.vis{animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.96)}}
+.btn{will-change:transform}
+@media(min-width:720px){
+  section{padding:6.5rem 0}
+  .about{grid-template-columns:1.6fr 1fr;gap:3rem}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .links{gap:1.6rem}
+}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .in,.rv,.ch{opacity:1;transform:none}
+  .card.pre{opacity:1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <a class="logo" href="#hero">Naila Boukazia</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </nav></div>
+  <div id="bar"></div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1 id="name">Naila Boukazia</h1>
+    <p class="role in">Software Engineer · AI Enthusiast</p>
+    <p class="pitch in">I build full-stack apps and machine learning projects, from data to a working product.</p>
+    <div class="btns in">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about"><div class="wrap">
+  <h2 class="rv">About me</h2>
+  <div class="about rv">
+    <div>
+      <p>I graduated in 2026 with a Bachelor's degree in Computer and Software Systems Engineering from USTHB in Algiers. Since then I've worked on a wide range of software: object-oriented desktop applications, data structures in C, and machine learning models.</p>
+      <p>Artificial intelligence is what I enjoy most. My final-year project was a security tool that uses machine learning to spot threats on Windows machines, and I keep learning through projects on fake news detection, customer churn and house price prediction.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Based in Algiers, Algeria</b><span>Open to opportunities</span></div>
+      <div class="fact"><b>Bachelor's degree, 2026</b><span>Computer and Software Systems Engineering, USTHB</span></div>
+      <div class="fact"><b>Languages</b><span>Arabic (native), French (B2), English (B2)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2 class="rv">Experience</h2>
+  <div class="tl rv">
+    <div class="job">
+      <h3>Final-Year Project Intern (External)</h3>
+      <div class="meta">Algérie Télécom, IT & Cybersecurity Division, Algiers · Feb 2026 – Jun 2026</div>
+      <ul>
+        <li>Contributed to MySecurityAssistant, a local intelligent security application for real-time threat detection.</li>
+        <li>Handled data processing and trained the machine learning model used for threat detection.</li>
+        <li>Worked in a four-person team on system architecture and technical documentation.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Observation Internship</h3>
+      <div class="meta">Djezzy, Algiers · Jun 2025 – Aug 2025</div>
+      <ul>
+        <li>Rotated across several technical departments (IT, Network and others), shadowing engineers to learn day-to-day operations and team workflows.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2 class="rv">Projects</h2>
+  <div class="filters rv" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="ai">AI & ML</button>
+    <button aria-pressed="false" data-f="web">Web</button>
+    <button aria-pressed="false" data-f="soft">Software</button>
+  </div>
+  <div class="grid">
+    <article class="card feat" data-c="ai">
+      <h3>MySecurityAssistant</h3>
+      <p>My Bachelor's final-year project, built with Algérie Télécom in a team of four. A Windows desktop app that monitors process, file, registry and network activity in real time and detects threats with three methods working together: a rule engine, a behavior analysis based on MITRE ATT&CK patterns, and a machine learning model. Their results are fused into a single alert, and a built-in AI assistant explains each one and suggests how to respond.</p>
+      <div class="tags"><span>Desktop app</span><span>C++</span><span>C#</span><span>WPF</span><span>Machine learning</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/Intelligent-Endpoint-threat-detector" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card feat" data-c="web">
+      <h3>Job Board Platform</h3>
+      <p>A full-stack job platform for the Algerian market. Recruiters post offers and review applicants, and candidates apply and track their applications. It has role-based authentication and is deployed online.</p>
+      <div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span></div>
+      <div class="lk"><a href="https://job-board-two-ashy.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/BkNaila/Job-board" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card feat" data-c="ai">
+      <h3>TruthLens</h3>
+      <p>A fake news detector built around one question: does a model really spot fake news, or only the writing style of its training sources? It compares a classic TF-IDF and logistic regression model with a fine-tuned DistilBERT, tests them on news from outlets they never saw, and studies what the models actually rely on.</p>
+      <div class="tags"><span>Python</span><span>DistilBERT</span><span>NLP</span><span>scikit-learn</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/TruthLens" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="ai">
+      <h3>MySecurityAssistant: Dataset & Training</h3>
+      <p>The dataset behind the app's machine learning model. We built it ourselves: we collected our own normal, non-suspicious system events and combined them with attack events from the APT29 and OilRig datasets, then cleaned and merged everything into one dataset to train the model.</p>
+      <div class="tags"><span>Python</span><span>Data processing</span><span>Machine learning</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/My-Dataset" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="ai">
+      <h3>Telco Churn Prediction</h3>
+      <p>A complete churn prediction pipeline for a telecom company: data cleaning and encoding, four models compared with cross-validation, tuning of the best one, SHAP to explain what makes customers leave, and a decision threshold chosen from the business cost of losing a customer.</p>
+      <div class="tags"><span>scikit-learn</span><span>XGBoost</span><span>SHAP</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/telco-churn-prediction" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="ai">
+      <h3>House Price Prediction</h3>
+      <p>Predicts house sale prices in Ames, Iowa from 79 features. It covers missing-value handling, encoding, a log-transformed target and new features such as house age and total area, then compares Ridge, Lasso and ElasticNet with tuned regularization.</p>
+      <div class="tags"><span>Python</span><span>Ridge / Lasso / ElasticNet</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/house-prices-regression" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <!-- Add back when the CNN project is ready:
+    <article class="card" data-c="ai">
+      <h3>Image Classification with CNN</h3>
+      <p>Image classification on CIFAR-10 with convolutional neural networks in PyTorch. A CNN trained from scratch is compared with transfer learning from a pretrained network, to measure what a head start from existing models brings.</p>
+      <div class="tags"><span>PyTorch</span><span>CIFAR-10</span><span>Transfer learning</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/cnn-image-classification" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    -->
+    <article class="card" data-c="soft">
+      <h3>Classroom Reservation System</h3>
+      <p>A Java desktop application that manages classroom reservations for teachers and clubs: add rooms with their capacity and equipment, book with automatic time-conflict detection, cancel, and notify the people affected. Built around four design patterns (Singleton, Strategy, Observer, Composite) in an MVC structure.</p>
+      <div class="tags"><span>Java</span><span>OOP</span><span>Design patterns</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/Classroom-Reservation-Management-System" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="soft">
+      <h3>Airport Passenger & Flight Management</h3>
+      <p>A C program that simulates airport check-in across several flights, using custom linked-list queues and stacks with no memory leaks.</p>
+      <div class="tags"><span>C</span><span>Data structures</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/Airport-passenger-and-flight-management-system" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="soft">
+      <h3>Sliding Puzzle Game</h3>
+      <p>A desktop sliding-puzzle (8-puzzle) game made with Java and JavaFX. Players click tiles to move them into the empty slot and restore the order within 90 moves, with a live timer, a score, best-score tracking and automatic win detection.</p>
+      <div class="tags"><span>Java</span><span>JavaFX</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/PuzzleGame" target="_blank" rel="noopener">Code</a></div>
+    </article>
+    <article class="card" data-c="soft">
+      <h3>Calculatrice</h3>
+      <p>A console calculator with unary and binary operations, built on an interface and abstract classes with polymorphism.</p>
+      <div class="tags"><span>Java</span><span>OOP</span></div>
+      <div class="lk"><a href="https://github.com/BkNaila/Calculatrice" target="_blank" rel="noopener">Code</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2 class="rv">Skills</h2>
+  <div class="skills rv">
+    <div class="sk"><h3>Languages</h3><div class="chips"><span>Java</span><span>C</span><span>PHP</span><span>JavaScript</span><span>Python</span><span>SQL</span></div></div>
+    <div class="sk"><h3>Web & databases</h3><div class="chips"><span>React</span><span>Node.js</span><span>HTML</span><span>CSS</span><span>PostgreSQL</span></div></div>
+    <div class="sk"><h3>Data & machine learning</h3><div class="chips"><span>Data processing</span><span>Machine learning</span><span>Feature engineering</span><span>Model evaluation</span></div></div>
+    <div class="sk"><h3>Tools</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Linux / Terminal</span><span>LaTeX / Overleaf</span><span>Canva</span><span>Community management</span></div></div>
+    <div class="sk"><h3>Certifications</h3><div class="chips"><span>Elements of AI</span><span>AI & Design Summer School Workshop (Open Minds Club)</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="rv">Let's talk</h2>
+  <p class="rv">I'm looking for opportunities in software and AI. The quickest way to reach me is by email.</p>
+  <div class="btns rv">
+    <a class="btn main" href="mailto:boukazianaila0@gmail.com">boukazianaila0@gmail.com</a>
+    <a class="btn" href="https://github.com/BkNaila" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/naila-boukazia-19849734b/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Naila Boukazia</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* project filter + staggered card entrance */
+const cards=[...document.querySelectorAll('.card')];
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');e.target.classList.add('vis');cio.unobserve(e.target)}}),{threshold:.15});
+cards.forEach((c,i)=>{c.style.setProperty('--d',(i%3)*90+'ms');c.classList.add('pre');cio.observe(c)});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  let n=0;
+  cards.forEach(c=>{
+    const ok=b.dataset.f==='all'||c.dataset.c===b.dataset.f;
+    c.classList.toggle('hide',!ok);
+    if(ok){c.classList.remove('pre');c.classList.add('vis');c.style.setProperty('--d',(n++*70)+'ms');c.style.animation='none';void c.offsetWidth;c.style.animation=''}
+  });
+}));
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* nav highlight + progress bar */
+const hi=document.querySelector('.hero-in'),secs=[...document.querySelectorAll('main section')],navs=[...document.querySelectorAll('.links a')],bar=document.getElementById('bar');
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  if(!reduce){const y=Math.min(h.scrollTop,700);hi.style.transform=`translateY(${y*.25}px)`;hi.style.opacity=Math.max(1-y/(innerHeight*.75),0)}
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=120)cur=s.id});
+  navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* name: letter-by-letter entrance */
+const nm=document.getElementById('name'),words=nm.textContent.split(' ');let li=0;
+nm.setAttribute('aria-label',nm.textContent);nm.textContent='';
+words.forEach((w,k)=>{const ws=document.createElement('span');ws.className='w';ws.setAttribute('aria-hidden','true');
+  [...w].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--i',li++);ws.appendChild(s)});
+  nm.appendChild(ws);if(k<words.length-1)nm.appendChild(document.createTextNode(' '))});
+
+/* pointer effects: card tilt + spotlight, magnetic buttons */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  cards.forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+      c.style.transform=`perspective(800px) rotateX(${(.5-y/r.height)*7}deg) rotateY(${(x/r.width-.5)*7}deg) translateY(-4px)`});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  });
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  });
+}
+
+/* hero network: drifting nodes that link up and react to the pointer */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let W,H,pts=[],mx=-999,my=-999,raf;
+function size(){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const n=Math.min(70,Math.floor(W*H/14000));
+  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of pts){
+    if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    ctx.fillStyle='rgba(63,111,209,.6)';ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.283);ctx.fill();
+  }
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){ctx.strokeStyle=`rgba(63,111,209,${(1-d/130)*.25})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    }
+    const dm=Math.hypot(pts[i].x-mx,pts[i].y-my);
+    if(dm<170){ctx.strokeStyle=`rgba(47,158,146,${(1-dm/170)*.8})`;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(mx,my);ctx.stroke()}
+  }
+  if(!reduce)raf=requestAnimationFrame(draw);
+}
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+addEventListener('resize',()=>{size();if(reduce)draw()});
+size();draw();
+</script>
+</body>
+</html>
