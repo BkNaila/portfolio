@@ -2,7 +2,7 @@
 
 Personal portfolio showcasing my software engineering and AI projects.
 
-🔗 **Live site:** https://bknaila.github.io
+🔗 **Live site:** https://bknaila.github.io/portfolio/
 
 ## Built with
 - HTML, CSS and vanilla JavaScript (a single `index.html`, no framework)
